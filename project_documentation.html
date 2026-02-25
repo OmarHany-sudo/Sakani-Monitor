@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakani Monitor | التوثيق التقني الشامل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #38bdf8;
+            --primary-dark: #0ea5e9;
+            --secondary: #6366f1;
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-heading: #f8fafc;
+            --text-body: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --border: rgba(255, 255, 255, 0.1);
+            --gradient: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-body);
+            line-height: 1.8;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(99, 102, 241, 0.05) 0%, transparent 50%);
+        }
+
+        .hero {
+            min-height: 55vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            border-bottom: 2px solid var(--border);
+            background: linear-gradient(160deg, rgba(56, 189, 248, 0.1), rgba(99, 102, 241, 0.1));
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(transparent, var(--bg-dark));
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--text-heading);
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero-content .version {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.4rem 1.5rem;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            padding: 1.75rem;
+            border-radius: 1.25rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 25px -8px rgba(56, 189, 248, 0.15);
+        }
+
+        .card-icon {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .card h3 {
+            color: var(--text-heading);
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card li {
+            position: relative;
+            padding-right: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .card li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 0;
+            color: var(--success);
+            font-size: 0.75rem;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .badge-blue {
+            background: rgba(56, 189, 248, 0.2);
+            color: var(--primary);
+        }
+
+        .badge-purple {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--secondary);
+        }
+
+        .badge-green {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .badge-red {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .badge-yellow {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            background: rgba(30, 41, 59, 0.5);
+            padding: 0.4rem;
+            border-radius: 0.75rem;
+            width: fit-content;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            background: transparent;
+            color: var(--text-body);
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 0.6rem;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Challenge Boxes */
+        .challenge-box {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 1.25rem;
+            padding: 2rem;
+            border-right: 4px solid var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .challenge-box h4 {
+            color: var(--primary);
+            font-size: 1.15rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .solution {
+            background: rgba(16, 185, 129, 0.08);
+            color: #d1fae5;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        /* Module Box */
+        .module-box {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-right: 3px solid var(--secondary);
+        }
+
+        .module-box h4 {
+            color: var(--text-heading);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .module-box .file-name {
+            font-family: 'Inter', monospace;
+            font-size: 0.8rem;
+            color: var(--primary);
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* Risk Table */
+        .risk-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+
+        .risk-table th {
+            background: var(--card-bg);
+            color: var(--text-heading);
+            padding: 1rem;
+            text-align: right;
+            font-weight: 700;
+        }
+
+        .risk-table td {
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        .risk-table tr:nth-child(even) td {
+            background: rgba(30, 41, 59, 0.4);
+        }
+
+        .risk-table tr:nth-child(odd) td {
+            background: rgba(30, 41, 59, 0.2);
+        }
+
+        .risk-level {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .risk-high {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .risk-medium {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .risk-low {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        /* Code Blocks */
+        .code-block {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            font-family: 'Inter', monospace;
+            font-size: 0.85rem;
+            direction: ltr;
+            text-align: left;
+            margin: 1rem 0;
+            color: #e2e8f0;
+            overflow-x: auto;
+        }
+
+        /* CTA */
+        .cta-box {
+            background: var(--gradient);
+            padding: 3.5rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            color: #fff;
+            margin-top: 3rem;
+        }
+
+        .cta-box h2 {
+            font-size: 2.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .cta-box p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .btn-white {
+            background: #fff;
+            color: var(--bg-dark);
+            padding: 0.85rem 2.5rem;
+            border-radius: 0.75rem;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-white:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.25rem;
+            }
+
+            .container {
+                padding: 2rem 1.25rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .cta-box {
+                padding: 2rem;
+            }
+
+            .risk-table {
+                font-size: 0.85rem;
+            }
+
+            .risk-table th,
+            .risk-table td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge badge-blue" style="font-size: 0.85rem; padding: 0.4rem 1.2rem;">Official Technical
+                Documentation</span>
+            <h1>Sakani Monitor</h1>
+            <p>النظام المتكامل لمراقبة وحجز الوحدات العقارية تلقائياً بسرعة الميلي ثانية وأمان فائق.</p>
+            <span class="version">الإصدار 5.0 — فبراير 2026</span>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <!-- ==================== 1. ARCHITECTURE OVERVIEW ==================== -->
+        <section class="section" id="architecture">
+            <h2 class="section-title"><i class="fas fa-sitemap"></i> الهيكل المعماري للمشروع</h2>
+            <p style="margin-bottom: 2rem; font-size: 1.05rem;">يتكون النظام من ثلاثة محاور رئيسية تعمل في تناغم تام
+                لتوفير تجربة مراقبة وحجز آلي متكاملة:</p>
+
+            <div class="grid grid-3">
+                <div class="card" style="text-align: center;">
+                    <div class="card-icon"><i class="fas fa-desktop"></i></div>
+                    <span class="badge badge-blue">Electron.js</span>
+                    <h3>تطبيق الديسكتوب</h3>
+                    <p style="font-size: 0.9rem;">13 ملف برمجي — محرك المراقبة الأساسي</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div class="card-icon"><i class="fas fa-globe"></i></div>
+                    <span class="badge badge-purple">Tampermonkey</span>
+                    <h3>سكربتات المتصفح</h3>
+                    <p style="font-size: 0.9rem;">2 سكربت — مراقبة بدقة الميلي ثانية</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div class="card-icon"><i class="fas fa-server"></i></div>
+                    <span class="badge badge-green">Node.js + SQLite</span>
+                    <h3>لوحة التحكم (Admin)</h3>
+                    <p style="font-size: 0.9rem;">سيرفر مركزي — إدارة المستخدمين والأجهزة</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. DESKTOP APP ==================== -->
+        <section class="section" id="desktop">
+            <h2 class="section-title"><i class="fas fa-laptop-code"></i> تطبيق الديسكتوب — شرح تفصيلي لكل وحدة</h2>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('tab-core')">النواة الأساسية</button>
+                <button class="tab-btn" onclick="showTab('tab-monitoring')">محرك المراقبة</button>
+                <button class="tab-btn" onclick="showTab('tab-api')">واجهة Sakani API</button>
+                <button class="tab-btn" onclick="showTab('tab-activation')">التفعيل والجلسات</button>
+                <button class="tab-btn" onclick="showTab('tab-telegram')">Telegram Bot</button>
+            </div>
+
+            <!-- Tab: Core -->
+            <div id="tab-core" class="tab-content active">
+                <div class="module-box">
+                    <h4><i class="fas fa-cog"></i> main.js <span class="file-name">— Electron Entry Point</span></h4>
+                    <ul>
+                        <li>إنشاء نافذة Electron الرئيسية مع إعدادات أمان (contextIsolation)</li>
+                        <li>توليد <strong>localAuthToken</strong> عشوائي (32 بايت) لتأمين الاتصال بين Electron والسيرفر
+                            المحلي</li>
+                        <li>حقن التوكن تلقائياً في كل طلب HTTP عبر <code>session.webRequest.onBeforeSendHeaders</code>
+                        </li>
+                        <li>تنفيذ أوامر الأدمن عن بعد: إعادة تشغيل التطبيق، فتح DevTools، التقاط Screenshots، تنفيذ Eval
+                        </li>
+                        <li>مراقبة حالة السيرفر كل 10 ثوانٍ لضمان الاستقرار</li>
+                    </ul>
+                </div>
+                <div class="module-box">
+                    <h4><i class="fas fa-server"></i> server.js <span class="file-name">— Express API Server (709
+                            سطر)</span></h4>
+                    <ul>
+                        <li>أكثر من <strong>30 نقطة نهاية API</strong> تغطي كل عمليات المراقبة والحجز والإعدادات</li>
+                        <li>WebSocket Server لإرسال الأحداث اللحظية للواجهة (حجز، حظر، تغيير كلمة مرور ...)</li>
+                        <li>Cloud Proxy مع توقيع HMAC لتأمين الاتصال بالسيرفر الخارجي</li>
+                        <li>إدارة الملفات: settings.json، users.json، monitors.json</li>
+                    </ul>
+                </div>
+                <div class="module-box">
+                    <h4><i class="fas fa-sliders-h"></i> settings.js <span class="file-name">— Configuration
+                            Manager</span></h4>
+                    <ul>
+                        <li>إدارة مركزية لإعدادات Telegram (Bot Token + Chat ID)</li>
+                        <li>إعدادات التفعيل (Activation URL)</li>
+                        <li>تخزين مسار البيانات واسترجاعها تلقائياً</li>
+                    </ul>
+                </div>
+                <div class="module-box">
+                    <h4><i class="fas fa-file-alt"></i> logs.js <span class="file-name">— Logging System</span></h4>
+                    <ul>
+                        <li>تسجيل كل الأحداث المهمة (أخطاء، حجوزات، حالة التفعيل)</li>
+                        <li>نظام Callback (onAdded) لربط السجلات بالإشعارات الفورية</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab: Monitoring -->
+            <div id="tab-monitoring" class="tab-content">
+                <div class="module-box">
+                    <h4><i class="fas fa-binoculars"></i> monitor-manager.js <span class="file-name">— MonitorManager
+                            Class (508 سطر، 30+ دالة)</span></h4>
+                    <ul>
+                        <li>كلاس EventEmitter مركزي يدير كل المشاريع المراقبة عبر <strong>Map</strong></li>
+                        <li><strong>start / stop / pause / resume:</strong> التحكم الكامل في دورة حياة المراقبة</li>
+                        <li><strong>_saveActiveMonitors / _restoreActiveMonitors:</strong> حفظ واستعادة حالة المراقبة
+                            عند إعادة تشغيل التطبيق</li>
+                        <li><strong>confirmBooking:</strong> تأكيد الحجز وفتح الرابط تلقائياً + إرسال إشعار Telegram
+                        </li>
+                        <li><strong>markProjectBlocked:</strong> إيقاف المراقبة عند حظر المستخدم من الأدمن</li>
+                        <li><strong>startIfNotBlocked:</strong> بدء المراقبة فقط إذا لم يكن المشروع محظوراً</li>
+                        <li>تتبع الأخطاء المتتالية (<strong>consecutiveErrors</strong>) لكل مشروع</li>
+                        <li>إدارة المشاريع المحجوزة والموقوفة تلقائياً</li>
+                    </ul>
+                </div>
+                <div class="module-box">
+                    <h4><i class="fas fa-microchip"></i> sakani-worker.js <span class="file-name">— Worker Thread
+                            (Multi-Threading)</span></h4>
+                    <ul>
+                        <li>يعمل كـ <strong>Worker Thread</strong> مستقل عن الخيط الرئيسي لمنع الإبطاء</li>
+                        <li><strong>requestWithRetry:</strong> طلبات مع إعادة المحاولة + Exponential Backoff + Jitter
+                            عشوائي</li>
+                        <li><strong>fetchUnitsWithBrowser:</strong> خطة طوارئ باستخدام <strong>Puppeteer</strong> عندما
+                            تفشل طلبات API العادية</li>
+                        <li><strong>checkAvailabilityWithRetries:</strong> 4 محاولات API ثم Puppeteer كحل نهائي</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab: Sakani API -->
+            <div id="tab-api" class="tab-content">
+                <div class="module-box">
+                    <h4><i class="fas fa-plug"></i> sakani-api.js <span class="file-name">— Sakani API Integration (393
+                            سطر)</span></h4>
+                    <ul>
+                        <li><strong>User-Agent Rotation:</strong> مصفوفة من بصمات المتصفحات الحقيقية يتم التبديل بينها
+                            في كل طلب</li>
+                        <li><strong>requestWithRetry:</strong> إعادة المحاولات التلقائية مع تأخير تصاعدي (Exponential
+                            Backoff)</li>
+                        <li><strong>isProjectAvailable:</strong> فحص حالة الحجز لمشروع كامل</li>
+                        <li><strong>getProjectDetails:</strong> جلب تفاصيل المشروع (الاسم، المدينة، المطور)</li>
+                        <li><strong>getAvailableUnits:</strong> استرجاع قائمة الوحدات المتاحة للحجز</li>
+                        <li><strong>getUnitDetails:</strong> جلب تفاصيل وحدة محددة (السعر، المساحة، الغرف)</li>
+                        <li><strong>openUnitInBrowser:</strong> فتح رابط الحجز مباشرة في المتصفح الافتراضي</li>
+                        <li>HTTP Keep-Alive لتقليل زمن الاتصال</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab: Activation -->
+            <div id="tab-activation" class="tab-content">
+                <div class="module-box">
+                    <h4><i class="fas fa-key"></i> activation.js <span class="file-name">— User Activation System (449
+                            سطر)</span></h4>
+                    <ul>
+                        <li><strong>refresh:</strong> جلب بيانات المستخدمين من سيرفر التفعيل الخارجي مع التحقق من
+                            الصلاحية</li>
+                        <li><strong>fetchFromUrl:</strong> دعم PHP و JSON APIs للتوافق مع مختلف أنواع الاستضافات</li>
+                        <li><strong>parseJsData:</strong> تحليل البيانات من JavaScript variables (لدعم الاستضافات
+                            المجانية)</li>
+                        <li><strong>getUsersWithPasswordChanges:</strong> اكتشاف تغييرات كلمات المرور تلقائياً عبر
+                            مقارنة bcrypt hashes</li>
+                        <li><strong>validatePayload:</strong> التحقق من صحة البيانات الواردة ومنع الحقن</li>
+                        <li><strong>startPolling:</strong> فحص دوري (كل 5 دقائق) لتحديث بيانات التفعيل</li>
+                    </ul>
+                </div>
+                <div class="module-box">
+                    <h4><i class="fas fa-heartbeat"></i> activation-monitor.js <span class="file-name">— Session & Event
+                            Monitor (560 سطر)</span></h4>
+                    <ul>
+                        <li>مراقبة حالة التفعيل كل 30 ثانية وإرسال <strong>Heartbeat</strong> للسيرفر</li>
+                        <li><strong>syncData:</strong> مزامنة البيانات مع السحابة + توقيع HMAC SHA256</li>
+                        <li><strong>_checkUserConstraints:</strong> فحص قيود المستخدمين (حظر، انتهاء صلاحية، عدد أجهزة)
+                        </li>
+                        <li><strong>_processCommands:</strong> تنفيذ أوامر الأدمن عن بعد (إعادة تشغيل، حظر، تحديث
+                            إعدادات)</li>
+                        <li><strong>Device ID Tracking:</strong> ربط كل جلسة بجهاز محدد لمنع الاستخدام غير المصرح</li>
+                        <li>قياس <strong>Latency</strong> لكل مستخدم وإرسالها للأدمن</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab: Telegram -->
+            <div id="tab-telegram" class="tab-content">
+                <div class="module-box">
+                    <h4><i class="fab fa-telegram"></i> telegram-bot.js <span class="file-name">— Telegram Bot
+                            Controller (242 سطر)</span></h4>
+                    <ul>
+                        <li><strong>Long Polling:</strong> استماع دائم لرسائل Telegram كل 2 ثانية</li>
+                        <li><strong>12 أمر Telegram</strong> متاح: /start, /stop, /status, /pause, /resume, /firstunit,
+                            /stopped, /restart, /admin, /help</li>
+                        <li><strong>generateDashboard:</strong> إنشاء لوحة معلومات كاملة بكل المشاريع المراقبة</li>
+                        <li><strong>isAuthorized:</strong> التحقق من صلاحية Chat ID لمنع الوصول غير المصرح</li>
+                    </ul>
+                </div>
+                <div class="module-box">
+                    <h4><i class="fas fa-bell"></i> telegram.js <span class="file-name">— Notification Engine (105
+                            سطر)</span></h4>
+                    <ul>
+                        <li>إرسال إشعارات مخصصة لـ 9 أنواع أحداث مختلفة:</li>
+                        <li>🎟️ حجز ناجح — 🟢 وحدات متاحة — ⚠️ أخطاء — ⏸️ إيقاف مؤقت</li>
+                        <li>▶️ بدء مراقبة — 🚫 حظر — 🔐 تغيير كلمة مرور — 👥 تحديث مستخدمين</li>
+                        <li><strong>Deduplication:</strong> منع تكرار الإشعارات عبر Set</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. TAMPERMONKEY SCRIPTS ==================== -->
+        <section class="section" id="tampermonkey">
+            <h2 class="section-title"><i class="fas fa-code"></i> سكربتات Tampermonkey — المراقبة الفورية</h2>
+            <p style="margin-bottom: 2rem;">تمثل سكربتات Tampermonkey الطبقة الأسرع في النظام، حيث تعمل مباشرة داخل
+                المتصفح مع صلاحية <code>GM_xmlhttpRequest</code> التي تتجاوز قيود CORS وتحقق سرعات لا يمكن الوصول لها من
+                خلال API عادي.</p>
+
+            <div class="grid">
+                <div class="card">
+                    <span class="badge badge-purple">project-monitor.user.js</span>
+                    <h3>مراقب المشاريع</h3>
+                    <ul>
+                        <li><strong>Scan Interval:</strong> 800ms — فحص كل 0.8 ثانية</li>
+                        <li><strong>Batch Size:</strong> 3 مشاريع متوازية في كل دورة</li>
+                        <li><strong>Timeout:</strong> 800ms لكل طلب — 50ms تأخير بين الدفعات</li>
+                        <li>فتح رابط الحجز تلقائياً + إشعار GM_notification</li>
+                        <li><strong>Cookie Injection:</strong> استخدام GM_cookie لتمرير ملفات الارتباط الحقيقية</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <span class="badge badge-blue">unit-monitor.user.js</span>
+                    <h3>مراقب الوحدات</h3>
+                    <ul>
+                        <li><strong>Scan Interval:</strong> 600ms — فحص كل 0.6 ثانية</li>
+                        <li><strong>Batch Size:</strong> 4 وحدات متوازية في كل دورة</li>
+                        <li><strong>Timeout:</strong> 600ms لكل طلب — 30ms تأخير بين الدفعات</li>
+                        <li>التحقق من <code>booking_status === 'available'</code> و <code>can_book === true</code></li>
+                        <li>إرسال تفاصيل الوحدة كاملة (السعر، المساحة، الغرف، الطابق)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="module-box" style="margin-top: 1.5rem;">
+                <h4><i class="fas fa-shield-alt"></i> آليات الحماية المشتركة في السكربتات</h4>
+                <ul>
+                    <li><strong>User-Agent Rotation:</strong> 4 بصمات متصفح مختلفة (Chrome, Firefox, Safari, Edge) يتم
+                        التدوير بينها</li>
+                    <li><strong>Auto-Retry on 403:</strong> عند حظر Cloudflare يتم إعادة الطلب فوراً ببصمة مختلفة</li>
+                    <li><strong>Rate Limit Detection:</strong> اكتشاف خطأ 429 والتوقف الفوري لتجنب الحظر الدائم</li>
+                    <li><strong>Performance Tracking:</strong> قياس زمن كل طلب بدقة <code>performance.now()</code></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==================== 4. ADMIN PANEL ==================== -->
+        <section class="section" id="admin">
+            <h2 class="section-title"><i class="fas fa-user-shield"></i> لوحة التحكم (Admin Panel)</h2>
+            <div class="module-box">
+                <h4><i class="fas fa-database"></i> server.js <span class="file-name">— Admin Backend (38KB — SQLite +
+                        HTTP)</span></h4>
+                <ul>
+                    <li><strong>قاعدة بيانات SQLite:</strong> تخزين المستخدمين، السجلات، بيانات المشاريع والأجهزة</li>
+                    <li><strong>Rate Limiting:</strong> حماية ضد هجمات Brute Force (حد 15 طلب/دقيقة)</li>
+                    <li><strong>Input Sanitization:</strong> تنظيف كل المدخلات لمنع حقن SQL و XSS</li>
+                    <li><strong>HMAC Signature Verification:</strong> التحقق من توقيع كل طلب + الحماية من Replay Attacks
+                        (5 دقائق صلاحية)</li>
+                    <li><strong>Access Key + Browser Fingerprint:</strong> مصادقة ثنائية للوصول للوحة التحكم</li>
+                    <li><strong>Device Management:</strong> تتبع الأجهزة المسجلة وحظرها عند تجاوز الحد المسموح</li>
+                    <li>إدارة الاشتراكات (تفعيل، تعطيل، تمديد صلاحية)</li>
+                    <li>إرسال أوامر للأجهزة عن بعد (إعادة تشغيل، تحديث إعدادات، التقاط شاشة)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==================== 5. CLOUDFLARE CHALLENGES ==================== -->
+        <section class="section" id="cloudflare">
+            <h2 class="section-title"><i class="fas fa-cloud-bolt"></i> تحديات Cloudflare — التفاصيل الكاملة</h2>
+
+            <div class="challenge-box">
+                <h4><i class="fas fa-robot"></i> التحدي #1: اكتشاف البوتات (Bot Detection — HTTP 403)</h4>
+                <p>نظام Cloudflare يكتشف الطلبات الآلية المتكررة ويحظرها فوراً بخطأ 403 Forbidden. يعتمد على تحليل بصمة
+                    المتصفح (User-Agent) وبصمة TLS والسلوك المتكرر.</p>
+                <div class="solution">
+                    <strong>✅ الحل المطبق — User-Agent Rotation + Cookie Injection:</strong><br>
+                    تم استخدام مصفوفة من 4+ بصمات متصفح حقيقية يتم التبديل بينها تلقائياً. في حالة الـ 403 يتم إعادة
+                    الطلب فوراً ببصمة مختلفة. بالإضافة لحقن الـ Cookies الحقيقية عبر GM_cookie لمحاكاة جلسة مستخدم
+                    فعلية.
+                </div>
+            </div>
+
+            <div class="challenge-box">
+                <h4><i class="fas fa-hourglass-half"></i> التحدي #2: تحديد معدل الطلبات (Rate Limiting — HTTP 429)</h4>
+                <p>عند تجاوز حد معين من الطلبات في فترة زمنية قصيرة، يتم حظر الـ IP مؤقتاً بخطأ 429 Too Many Requests.
+                </p>
+                <div class="solution">
+                    <strong>✅ الحل المطبق — Exponential Backoff with Jitter:</strong><br>
+                    <div class="code-block">delay = baseDelay × 2^(attempt-1) × random(0.8, 1.2)</div>
+                    تأخير تصاعدي مع عنصر عشوائي (Jitter) يمنع التصادم بين الطلبات، مع التعامل الذكي: عند 429 يتم
+                    الانتظار 15 ثانية كاملة.
+                </div>
+            </div>
+
+            <div class="challenge-box">
+                <h4><i class="fas fa-ban"></i> التحدي #3: حظر API الكامل عند فشل الطلبات المتكررة</h4>
+                <p>في بعض الحالات النادرة تفشل جميع محاولات API (حتى مع الـ Rotation) بسبب حجب مؤقت شامل.</p>
+                <div class="solution">
+                    <strong>✅ الحل المطبق — Puppeteer Fallback:</strong><br>
+                    تم بناء خطة طوارئ في <code>sakani-worker.js</code> تستخدم متصفح Puppeteer حقيقي (Headless Chrome)
+                    كبديل نهائي عندما تفشل جميع طلبات API. هذا يضمن عدم فقدان أي فرصة حجز.
+                </div>
+            </div>
+
+            <div class="challenge-box">
+                <h4><i class="fas fa-globe"></i> التحدي #4: قيود الاستضافة و CORS</h4>
+                <p>بعض مزودي الاستضافة يمنعون اتصالات قواعد البيانات الخارجية ويفرضون قيود CORS صارمة.</p>
+                <div class="solution">
+                    <strong>✅ الحل المطبق — PHP Backend Migration + GM_xmlhttpRequest:</strong><br>
+                    تم إنشاء واجهة PHP بديلة لتجاوز قيود الاستضافة. وفي سكربتات Tampermonkey يتم استخدام
+                    GM_xmlhttpRequest الذي يتجاوز CORS بالكامل.
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. SECURITY ==================== -->
+        <section class="section" id="security">
+            <h2 class="section-title"><i class="fas fa-lock"></i> نظام الأمان المتعدد الطبقات</h2>
+            <div class="grid">
+                <div class="card">
+                    <span class="badge badge-green">Layer 1</span>
+                    <h3>توقيع HMAC SHA256</h3>
+                    <div class="code-block">HMAC_SHA256(Path + Body + Timestamp, SecretKey)</div>
+                    <p>كل طلب مزامنة يحمل توقيع رقمي فريد + حماية من Replay Attacks (صلاحية 5 دقائق)</p>
+                </div>
+                <div class="card">
+                    <span class="badge badge-green">Layer 2</span>
+                    <h3>Device ID Tracking</h3>
+                    <p>كل جهاز يملك معرف فريد. عند تجاوز الحد المسموح من الأجهزة يتم الحظر التلقائي مع إشعار
+                        <code>device_blocked</code> أو <code>max_devices_reached</code>.</p>
+                </div>
+                <div class="card">
+                    <span class="badge badge-green">Layer 3</span>
+                    <h3>Local Auth Token</h3>
+                    <p>توكن عشوائي 32 بايت يتم توليده عند كل تشغيل ويُحقن في كل طلب بين Electron والسيرفر المحلي.</p>
+                </div>
+                <div class="card">
+                    <span class="badge badge-green">Layer 4</span>
+                    <h3>Rate Limiting + Sanitization</h3>
+                    <p>حد 15 طلب/دقيقة + تنظيف شامل لكل المدخلات ضد SQL Injection و XSS.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. TOOLS ==================== -->
+        <section class="section" id="tools">
+            <h2 class="section-title"><i class="fas fa-toolbox"></i> الأدوات والتقنيات المستخدمة</h2>
+            <div class="grid grid-3">
+                <div class="card" style="text-align:center;">
+                    <div class="card-icon"><i class="fab fa-node-js"></i></div>
+                    <h3>Node.js</h3>
+                    <p style="font-size:0.85rem;">محرك التشغيل الأساسي</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <div class="card-icon"><i class="fas fa-atom"></i></div>
+                    <h3>Electron.js</h3>
+                    <p style="font-size:0.85rem;">بناء تطبيق الديسكتوب</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <div class="card-icon"><i class="fas fa-server"></i></div>
+                    <h3>Express.js</h3>
+                    <p style="font-size:0.85rem;">إطار عمل الـ API</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <div class="card-icon"><i class="fas fa-database"></i></div>
+                    <h3>SQLite</h3>
+                    <p style="font-size:0.85rem;">قاعدة بيانات Admin Panel</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>Axios</h3>
+                    <p style="font-size:0.85rem;">HTTP Client + Keep-Alive</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <div class="card-icon"><i class="fas fa-user-secret"></i></div>
+                    <h3>Puppeteer</h3>
+                    <p style="font-size:0.85rem;">Headless Browser Fallback</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <div class="card-icon"><i class="fas fa-theater-masks"></i></div>
+                    <h3>Playwright</h3>
+                    <p style="font-size:0.85rem;">أتمتة متصفحات متعددة</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <div class="card-icon"><i class="fab fa-telegram"></i></div>
+                    <h3>Telegram API</h3>
+                    <p style="font-size:0.85rem;">نظام الإشعارات + Bot</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <div class="card-icon"><i class="fas fa-puzzle-piece"></i></div>
+                    <h3>Tampermonkey</h3>
+                    <p style="font-size:0.85rem;">UserScripts للمتصفح</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <div class="card-icon"><i class="fas fa-plug"></i></div>
+                    <h3>WebSocket</h3>
+                    <p style="font-size:0.85rem;">اتصال لحظي ثنائي الاتجاه</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <div class="card-icon"><i class="fas fa-lock"></i></div>
+                    <h3>bcrypt.js</h3>
+                    <p style="font-size:0.85rem;">تشفير كلمات المرور</p>
+                </div>
+                <div class="card" style="text-align:center;">
+                    <div class="card-icon"><i class="fab fa-php"></i></div>
+                    <h3>PHP</h3>
+                    <p style="font-size:0.85rem;">Backend بديل للاستضافات</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. RISKS TABLE ==================== -->
+        <section class="section" id="risks">
+            <h2 class="section-title"><i class="fas fa-exclamation-triangle"></i> المخاطر التقنية وكيف تم حلها</h2>
+            <div style="overflow-x: auto;">
+                <table class="risk-table">
+                    <thead>
+                        <tr>
+                            <th>المخاطرة</th>
+                            <th>الخطورة</th>
+                            <th>التأثير</th>
+                            <th>الحل المطبق</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>حظر Cloudflare (403)</td>
+                            <td><span class="risk-level risk-high">عالية</span></td>
+                            <td>توقف المراقبة بالكامل</td>
+                            <td>User-Agent Rotation + Auto-Retry ببصمة مختلفة</td>
+                        </tr>
+                        <tr>
+                            <td>Rate Limiting (429)</td>
+                            <td><span class="risk-level risk-high">عالية</span></td>
+                            <td>حظر مؤقت للـ IP</td>
+                            <td>Exponential Backoff with Jitter + انتظار 15 ثانية</td>
+                        </tr>
+                        <tr>
+                            <td>فشل API كامل</td>
+                            <td><span class="risk-level risk-medium">متوسطة</span></td>
+                            <td>فقدان فرصة الحجز</td>
+                            <td>Puppeteer Fallback (متصفح حقيقي كبديل)</td>
+                        </tr>
+                        <tr>
+                            <td>تسريب بيانات المزامنة</td>
+                            <td><span class="risk-level risk-high">عالية</span></td>
+                            <td>اختراق الجلسات</td>
+                            <td>HMAC SHA256 + Replay Attack Protection</td>
+                        </tr>
+                        <tr>
+                            <td>استخدام مفتاح تفعيل على أجهزة متعددة</td>
+                            <td><span class="risk-level risk-medium">متوسطة</span></td>
+                            <td>خسارة مالية</td>
+                            <td>Device ID Tracking + حد أقصى للأجهزة</td>
+                        </tr>
+                        <tr>
+                            <td>تلاعب بالطلبات المحلية</td>
+                            <td><span class="risk-level risk-low">منخفضة</span></td>
+                            <td>تشغيل أوامر غير مصرح بها</td>
+                            <td>Local Auth Token (32 بايت عشوائي) لكل جلسة</td>
+                        </tr>
+                        <tr>
+                            <td>قيود الاستضافة (CORS)</td>
+                            <td><span class="risk-level risk-medium">متوسطة</span></td>
+                            <td>عدم إمكانية الاتصال</td>
+                            <td>PHP Migration + GM_xmlhttpRequest</td>
+                        </tr>
+                        <tr>
+                            <td>فقدان حالة المراقبة عند إعادة التشغيل</td>
+                            <td><span class="risk-level risk-low">منخفضة</span></td>
+                            <td>توقف المراقبة</td>
+                            <td>حفظ واستعادة تلقائية عبر monitors.json</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== 9. PERFORMANCE ==================== -->
+        <section class="section" id="performance">
+            <h2 class="section-title"><i class="fas fa-gauge-high"></i> عوامل الأداء والدقة</h2>
+            <div class="card" style="border-right: 4px solid var(--warning);">
+                <p style="font-size: 1.05rem; margin-bottom: 1rem;">لتحقيق أقصى استفادة من دقة الميلي ثانية التي يوفرها
+                    النظام، هناك عوامل خارجية تلعب دوراً محورياً:</p>
+                <ul>
+                    <li><strong>كفاءة الجهاز (CPU + RAM):</strong> سرعة المعالجة والذاكرة تؤثر مباشرة على سرعة معالجة
+                        Worker Threads وتحليل البيانات المستقبلة.</li>
+                    <li><strong>جودة الاتصال (Internet Quality):</strong> زمن الوصول (Ping) وسرعة استجابة الخادم هما
+                        العمود الفقري لضمان الأفضلية في سباق الحجز.</li>
+                    <li><strong>استقرار الشبكة:</strong> التذبذب في الاتصال (Jitter) يؤثر على دقة التوقيت. يُنصح باتصال
+                        سلكي (Ethernet) بدلاً من WiFi.</li>
+                </ul>
+                <p style="margin-top: 1.5rem; color: #fff; font-weight: 700; font-size: 1.05rem;">
+                    بفضل الله، تم تحسين برمجيات النظام لتعمل بأقصى طاقة ممكنة لتعويض أي فوارق تقنية، مع استراتيجيات
+                    متعددة المستويات (API + Tampermonkey + Puppeteer) لضمان أفضل نتيجة أداء ممكنة.
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== 10. CONCLUSION ==================== -->
+        <section class="section" id="conclusion">
+            <h2 class="section-title"><i class="fas fa-trophy"></i> الخلاصة والنتيجة النهائية</h2>
+            <div class="card"
+                style="background: rgba(16, 185, 129, 0.05); border-color: var(--success); border-right: 4px solid var(--success);">
+                <p style="font-size: 1.05rem; line-height: 2;">
+                    رغم كثرة العوائق التقنية — بدءاً من أنظمة حماية Cloudflare المعقدة، مروراً بقيود الاستضافة والـ
+                    CORS، وصولاً لتحديات الأمان والتشفير — إلا أننا <strong>بفضل الله</strong> استطعنا تجاوزها جميعاً
+                    والخروج بأفضل نتيجة ممكنة.
+                    <br><br>
+                    يقدم <strong>Sakani Monitor</strong> الآن نظاماً متكاملاً يجمع بين <strong>دقة الميلي ثانية</strong>
+                    في المراقبة، و<strong>أمان على مستوى المؤسسات</strong> في نقل البيانات، و<strong>مرونة
+                        فائقة</strong> في التعامل مع أي حواجز تقنية مستقبلية — محققاً رؤية العميل بشكل يفوق التوقعات.
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== CTA ==================== -->
+        <div class="cta-box">
+            <h2>جاهز للانطلاق؟</h2>
+            <p>مشروع Sakani Monitor يمثل قفزة نوعية في أتمتة العمليات العقارية بأمان كامل.</p>
+            <a href="https://orcatech.online" class="btn-white">معاودة الاتصال بنا</a>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>تم تصميم وتنفيذ هذا المشروع بواسطة <a href="https://orcatech.online"
+                style="color: var(--primary); font-weight: 700;">OrcaTech</a></p>
+        <p style="margin-top: 0.5rem;">قائد المشروع والمستشار التقني: <a href="http://kero.10001mb.com"
+                style="color: var(--text-heading); font-weight: 600;">Kero Nader</a></p>
+        <p style="margin-top: 1rem; opacity: 0.6; font-size: 0.8rem;">جميع الحقوق محفوظة &copy; 2026 - Sakani Monitor
+            Project</p>
+    </footer>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        const sections = document.querySelectorAll('.section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        sections.forEach(s => observer.observe(s));
+    </script>
+</body>
+
+</html>
